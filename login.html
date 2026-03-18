@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In — LUXE Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── AUTH LAYOUT ── */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 991px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+      .auth-visual   { display: none; }
+    }
+
+    /* LEFT — Visual Panel */
+    .auth-visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--dark-2);
+    }
+
+    .auth-visual img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.4);
+      transition: transform 8s ease;
+    }
+
+    .auth-visual:hover img { transform: scale(1.05); }
+
+    .auth-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        rgba(13,13,13,0.7) 0%,
+        rgba(201,168,76,0.12) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+    }
+
+    .visual-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 4px;
+    }
+    .visual-brand span { color: var(--text); }
+
+    .visual-quote {
+      border-left: 3px solid var(--gold);
+      padding-left: 24px;
+    }
+    .visual-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--white);
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    .visual-quote span {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .visual-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .visual-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.3);
+    }
+    .visual-dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+
+    /* RIGHT — Form Panel */
+    .auth-form-panel {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-form-panel::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    @media (max-width: 991px) {
+      .auth-form-panel { padding: 50px 28px; }
+    }
+
+    .auth-form-inner { width: 100%; max-width: 420px; }
+
+    .auth-mobile-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 3px;
+      margin-bottom: 32px;
+      display: none;
+    }
+    .auth-mobile-brand span { color: var(--text); }
+    @media (max-width: 991px) { .auth-mobile-brand { display: block; } }
+
+    .auth-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .auth-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .auth-title em { color: var(--gold); font-style: italic; }
+
+    .auth-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    /* Input Group */
+    .auth-field { margin-bottom: 20px; position: relative; }
+
+    .auth-label {
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 9px;
+    }
+
+    .auth-input {
+      width: 100%;
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      padding: 14px 48px 14px 18px;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+      border-radius: 0;
+    }
+    .auth-input:focus {
+      border-color: var(--gold);
+      background: var(--dark-3);
+    }
+    .auth-input::placeholder { color: var(--text-muted); }
+    .auth-input.error { border-color: #e74c3c; }
+    .auth-input.success { border-color: #2ecc71; }
+
+    .input-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: color 0.2s;
+      margin-top: 14px;
+    }
+    .input-icon:hover { color: var(--gold); }
+
+    .field-error {
+      font-size: 0.75rem;
+      color: #e74c3c;
+      margin-top: 6px;
+      display: none;
+    }
+
+    /* Remember & Forgot */
+    .auth-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .auth-check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .auth-check input {
+      width: 16px; height: 16px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .auth-check label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .auth-forgot {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .auth-forgot:hover { color: var(--gold); }
+
+    /* Submit Button */
+    .auth-btn {
+      width: 100%;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.1);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .auth-btn:hover::after { opacity: 1; }
+    .auth-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.35); }
+    .auth-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* Divider */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .auth-divider-line { flex: 1; height: 1px; background: var(--border); }
+    .auth-divider-text { font-size: 0.72rem; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; white-space: nowrap; }
+
+    /* Social Buttons */
+    .social-login { display: flex; gap: 12px; }
+    .social-btn {
+      flex: 1;
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      padding: 12px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--dark-3); }
+    .social-btn i { font-size: 1rem; }
+
+    /* Switch Link */
+    .auth-switch {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .auth-switch a { color: var(--gold); font-weight: 500; }
+    .auth-switch a:hover { color: var(--gold-light); text-decoration: underline; }
+
+    /* Loading State */
+    .btn-spinner { display: none; }
+    .auth-btn.loading .btn-text { display: none; }
+    .auth-btn.loading .btn-spinner { display: inline-block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner-ring {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(13,13,13,0.3);
+      border-top-color: var(--dark);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    /* Success overlay */
+    .auth-success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .success-icon {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.12);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      color: var(--gold);
+      animation: fadeUp 0.5s ease forwards;
+    }
+    .auth-success h4 { color: var(--white); margin-bottom: 10px; }
+    .auth-success p { color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<div class="page-loader"><div class="loader-logo">LUXE</div></div>
+<div class="toast-container"></div>
+
+<div class="auth-wrapper">
+
+  <!-- LEFT VISUAL -->
+  <div class="auth-visual">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=85" alt="Fashion"/>
+    <div class="auth-visual-overlay">
+      <a href="index.html" class="visual-brand">LUXE<span>.</span></a>
+      <div>
+        <div class="visual-quote">
+          <p>"Style is a way to say who you are without having to speak."</p>
+          <span>— Rachel Zoe</span>
+        </div>
+        <div class="visual-dots mt-4">
+          <div class="visual-dot active"></div>
+          <div class="visual-dot"></div>
+          <div class="visual-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="auth-form-panel">
+    <div class="auth-form-inner">
+
+      <a href="index.html" class="auth-mobile-brand">LUXE<span>.</span></a>
+
+      <!-- FORM STATE -->
+      <div id="loginFormState">
+        <p class="auth-eyebrow">Welcome Back</p>
+        <h1 class="auth-title">Sign In to<br><em>Your Account</em></h1>
+        <p class="auth-sub">Don't have an account? <a href="signup.html" style="color:var(--gold);">Create one free</a></p>
+
+        <div id="loginForm">
+
+          <div class="auth-field">
+            <label class="auth-label" for="email">Email Address</label>
+            <input class="auth-input" type="email" id="email" placeholder="you@example.com"/>
+            <i class="fas fa-envelope input-icon"></i>
+            <p class="field-error" id="emailError">Please enter a valid email address.</p>
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="password">Password</label>
+            <input class="auth-input" type="password" id="password" placeholder="Enter your password"/>
+            <i class="fas fa-eye input-icon" id="togglePass" title="Show/Hide password"></i>
+            <p class="field-error" id="passError">Password must be at least 6 characters.</p>
+          </div>
+
+          <div class="auth-row">
+            <label class="auth-check">
+              <input type="checkbox" id="rememberMe"/>
+              <label for="rememberMe">Remember me</label>
+            </label>
+            <a href="#" class="auth-forgot" id="forgotLink">Forgot password?</a>
+          </div>
+
+          <button class="auth-btn" id="loginBtn">
+            <span class="btn-text"><i class="fas fa-sign-in-alt me-2"></i>Sign In</span>
+            <span class="btn-spinner"><div class="spinner-ring"></div></span>
+          </button>
+
+          <div class="auth-divider">
+            <div class="auth-divider-line"></div>
+            <span class="auth-divider-text">or continue with</span>
+            <div class="auth-divider-line"></div>
+          </div>
+
+          <div class="social-login">
+            <button class="social-btn" id="googleBtn">
+              <i class="fab fa-google" style="color:#EA4335;"></i> Google
+            </button>
+            <button class="social-btn" id="facebookBtn">
+              <i class="fab fa-facebook-f" style="color:#1877F2;"></i> Facebook
+            </button>
+            <button class="social-btn" id="appleBtn">
+              <i class="fab fa-apple" style="color:var(--text);"></i> Apple
+            </button>
+          </div>
+
+        </div>
+
+        <!-- FORGOT PASSWORD FORM -->
+        <div id="forgotForm" style="display:none;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;cursor:pointer;" id="backToLogin">
+            <i class="fas fa-arrow-left text-gold" style="font-size:0.9rem;"></i>
+            <span style="font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);">Back to Sign In</span>
+          </div>
+          <p class="auth-eyebrow">Reset Password</p>
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--white);margin-bottom:8px;">Forgot your <em style="color:var(--gold);font-style:italic;">password?</em></h2>
+          <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:28px;line-height:1.6;">Enter your email and we'll send you a link to reset your password.</p>
+          <div class="auth-field">
+            <label class="auth-label" for="resetEmail">Email Address</label>
+            <input class="auth-input" type="email" id="resetEmail" placeholder="you@example.com"/>
+            <i class="fas fa-envelope input-icon"></i>
+          </div>
+          <button class="auth-btn" id="resetBtn">
+            <span class="btn-text"><i class="fas fa-paper-plane me-2"></i>Send Reset Link</span>
+            <span class="btn-spinner"><div class="spinner-ring"></div></span>
+          </button>
+        </div>
+
+        <div class="auth-switch">
+          New to LUXE? <a href="signup.html">Create an account</a>
+        </div>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="auth-success" id="loginSuccess">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h4>Welcome back!</h4>
+        <p style="margin-bottom:28px;">You've signed in successfully.<br>Redirecting to your account…</p>
+        <div class="spinner-ring" style="border-color:rgba(201,168,76,0.2);border-top-color:var(--gold);margin:0 auto;width:28px;height:28px;"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+
+  /* ── Toggle password visibility ── */
+  $('#togglePass').on('click', function () {
+    var inp = $('#password');
+    var isText = inp.attr('type') === 'text';
+    inp.attr('type', isText ? 'password' : 'text');
+    $(this).toggleClass('fa-eye fa-eye-slash');
+  });
+
+  /* ── Real-time validation ── */
+  $('#email').on('blur', function () {
+    var val = $(this).val().trim();
+    var valid = val && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    $(this).toggleClass('error', !valid).toggleClass('success', valid);
+    $('#emailError').toggle(!valid);
+  });
+
+  $('#password').on('blur', function () {
+    var val = $(this).val();
+    var valid = val.length >= 6;
+    $(this).toggleClass('error', !valid).toggleClass('success', valid);
+    $('#passError').toggle(!valid);
+  });
+
+  /* ── Login Submit ── */
+  $('#loginBtn').on('click', function () {
+    var email = $('#email').val().trim();
+    var pass  = $('#password').val();
+    var emailOk = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    var passOk  = pass.length >= 6;
+
+    $('#email').toggleClass('error', !emailOk).toggleClass('success', emailOk);
+    $('#password').toggleClass('error', !passOk).toggleClass('success', passOk);
+    $('#emailError').toggle(!emailOk);
+    $('#passError').toggle(!passOk);
+
+    if (!emailOk || !passOk) {
+      showToast('fas fa-exclamation-circle', 'Please fix the errors below.');
+      return;
+    }
+
+    /* Simulate API call */
+    var btn = $(this);
+    btn.addClass('loading').prop('disabled', true);
+
+    setTimeout(function () {
+      btn.removeClass('loading').prop('disabled', false);
+      $('#loginFormState').fadeOut(400, function () {
+        $('#loginSuccess').fadeIn(400);
+      });
+      setTimeout(function () {
+        window.location.href = 'index.html';
+      }, 2500);
+    }, 2000);
+  });
+
+  /* ── Forgot Password toggle ── */
+  $('#forgotLink').on('click', function (e) {
+    e.preventDefault();
+    $('#loginForm').slideUp(300, function () {
+      $('#forgotForm').slideDown(300);
+    });
+  });
+
+  $('#backToLogin').on('click', function () {
+    $('#forgotForm').slideUp(300, function () {
+      $('#loginForm').slideDown(300);
+    });
+  });
+
+  /* ── Reset submit ── */
+  $('#resetBtn').on('click', function () {
+    var email = $('#resetEmail').val().trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      $('#resetEmail').addClass('error');
+      showToast('fas fa-exclamation-circle', 'Please enter a valid email.');
+      return;
+    }
+    var btn = $(this);
+    btn.addClass('loading').prop('disabled', true);
+    setTimeout(function () {
+      btn.removeClass('loading').prop('disabled', false);
+      showToast('fas fa-envelope', 'Reset link sent! Check your inbox.');
+      $('#resetEmail').val('').removeClass('error success');
+      setTimeout(function () {
+        $('#forgotForm').slideUp(300, function () { $('#loginForm').slideDown(300); });
+      }, 1500);
+    }, 1800);
+  });
+
+  /* ── Social login buttons ── */
+  $('.social-btn').on('click', function () {
+    var name = $(this).text().trim();
+    showToast('fas fa-info-circle', name + ' login coming soon!');
+  });
+
+  /* ── Enter key submit ── */
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Enter') { $('#loginBtn').trigger('click'); }
+  });
+
+  /* ── Animated dots (visual panel) ── */
+  var dotIdx = 0;
+  setInterval(function () {
+    dotIdx = (dotIdx + 1) % 3;
+    $('.visual-dot').removeClass('active');
+    $('.visual-dot').eq(dotIdx).addClass('active');
+  }, 3000);
+
+</script>
+</body>
+</html>

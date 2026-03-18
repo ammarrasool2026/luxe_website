@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — LUXE Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="page-loader"><div class="loader-logo">LUXE</div></div>
+<div class="toast-container"></div>
+<button id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LUXE<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="fas fa-bars text-gold"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons d-flex align-items-center">
+        <a href="#" id="searchToggle"><i class="fas fa-search"></i></a>
+        <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="cart-badge">0</span></a>
+        <a href="login.html"><i class="far fa-user"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner text-center">
+  <div class="container">
+    <span class="section-tag">Get In Touch</span>
+    <h1>Contact <em>Us</em></h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Contact</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- CONTACT INFO CARDS -->
+<section style="padding:60px 0 0;">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <p class="contact-info-title">Visit Our Store</p>
+            <p class="contact-info-text">123 Fashion Avenue<br>New York, NY 10001<br>United States</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div>
+            <p class="contact-info-title">Call Us</p>
+            <p class="contact-info-text">+1 (555) 234-5678<br>+1 (555) 234-5679<br>Mon – Sat: 9am – 8pm</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <p class="contact-info-title">Email Us</p>
+            <p class="contact-info-text">hello@luxestore.com<br>support@luxestore.com<br>Response within 24 hours</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM + MAP -->
+<section>
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- FORM -->
+      <div class="col-lg-6 reveal">
+        <span class="section-tag">Send a Message</span>
+        <h2 class="section-title" style="font-size:2.2rem;">We'd Love to<br><em>Hear From You</em></h2>
+        <div class="gold-line"></div>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:32px;font-size:0.92rem;">Have a question about an order, a product, or anything else? Fill out the form below and our team will get back to you promptly.</p>
+
+        <div id="contactForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-control" id="firstName" placeholder="John"/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-control" id="lastName" placeholder="Doe"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="email" placeholder="john@example.com"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" placeholder="+1 (555) 000-0000"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Subject</label>
+              <select class="form-select" id="subject">
+                <option value="">Select a subject</option>
+                <option>Order Inquiry</option>
+                <option>Product Question</option>
+                <option>Return / Exchange</option>
+                <option>Shipping Information</option>
+                <option>General Question</option>
+                <option>Partnership</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Your Message</label>
+              <textarea class="form-control" id="message" rows="5" placeholder="Write your message here..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-gold w-100" id="submitBtn" style="padding:16px;">
+                <i class="fas fa-paper-plane me-2"></i>Send Message
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success State -->
+        <div id="successMsg" style="display:none; text-align:center; padding:50px 0;">
+          <div style="width:80px;height:80px;background:rgba(201,168,76,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2rem;color:var(--gold);">
+            <i class="fas fa-check"></i>
+          </div>
+          <h4 style="color:var(--white);margin-bottom:12px;">Message Sent!</h4>
+          <p style="color:var(--text-muted);">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+          <button class="btn-outline-gold mt-4" id="resetForm">Send Another Message</button>
+        </div>
+      </div>
+
+      <!-- MAP + INFO -->
+      <div class="col-lg-6 reveal">
+        <div style="background:var(--dark-2);border:1px solid var(--border);height:400px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;overflow:hidden;position:relative;">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2!2d-73.9857!3d40.7484!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ0JzU0LjIiTiA3M8KwNTknMDguNiJX!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus"
+            width="100%" height="400" style="border:0;filter:invert(90%) hue-rotate(180deg) brightness(0.8) saturate(0.7);"
+            allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+
+        <!-- Store Hours -->
+        <div style="background:var(--dark-2);border:1px solid var(--border);padding:28px;">
+          <p style="font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px;">Store Hours</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;">
+              <span style="color:var(--text-muted);font-size:0.88rem;">Monday – Friday</span>
+              <span style="color:var(--white);font-size:0.88rem;font-weight:600;">9:00am – 9:00pm</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:10px;">
+              <span style="color:var(--text-muted);font-size:0.88rem;">Saturday</span>
+              <span style="color:var(--white);font-size:0.88rem;font-weight:600;">10:00am – 8:00pm</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:var(--text-muted);font-size:0.88rem;">Sunday</span>
+              <span style="color:var(--gold);font-size:0.88rem;font-weight:600;">Closed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--dark-2);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag">Quick Answers</span>
+      <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+      <div class="gold-line center"></div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion" id="faqAccordion">
+
+          <div class="faq-item reveal" style="border:1px solid var(--border);margin-bottom:12px;">
+            <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq1">
+              What is your return policy?
+              <i class="fas fa-plus faq-icon"></i>
+            </button>
+            <div id="faq1" class="collapse" data-bs-parent="#faqAccordion">
+              <div class="faq-body">We offer a hassle-free 30-day return policy. Items must be in their original condition, unworn, and with tags attached. Simply initiate a return from your account or contact us and we'll handle the rest.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="border:1px solid var(--border);margin-bottom:12px;">
+            <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq2">
+              How long does shipping take?
+              <i class="fas fa-plus faq-icon"></i>
+            </button>
+            <div id="faq2" class="collapse" data-bs-parent="#faqAccordion">
+              <div class="faq-body">Standard shipping takes 3–5 business days within the US. Express shipping (1–2 days) is available at checkout. International orders typically arrive within 7–14 business days depending on location.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="border:1px solid var(--border);margin-bottom:12px;">
+            <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq3">
+              Do you ship internationally?
+              <i class="fas fa-plus faq-icon"></i>
+            </button>
+            <div id="faq3" class="collapse" data-bs-parent="#faqAccordion">
+              <div class="faq-body">Yes! We ship to over 80 countries worldwide. Free international shipping is available on orders over $200. Customs fees may apply depending on your country's import regulations.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="border:1px solid var(--border);margin-bottom:12px;">
+            <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq4">
+              How do I find the right size?
+              <i class="fas fa-plus faq-icon"></i>
+            </button>
+            <div id="faq4" class="collapse" data-bs-parent="#faqAccordion">
+              <div class="faq-body">Each product page includes a detailed size guide with measurements in both inches and centimeters. We recommend measuring yourself and comparing to our size chart. If you're between sizes, we suggest sizing up.</div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="border:1px solid var(--border);">
+            <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq5">
+              How can I track my order?
+              <i class="fas fa-plus faq-icon"></i>
+            </button>
+            <div id="faq5" class="collapse" data-bs-parent="#faqAccordion">
+              <div class="faq-body">Once your order ships, you'll receive a confirmation email with a tracking number. You can track your package through the courier's website or directly from your LUXE account dashboard.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq-btn { background:var(--dark-2); border:none; color:var(--text); font-family:'Jost',sans-serif; font-size:0.95rem; font-weight:500; padding:20px 24px; width:100%; text-align:left; display:flex; justify-content:space-between; align-items:center; cursor:pointer; transition:color 0.2s; }
+.faq-btn:hover { color:var(--gold); }
+.faq-icon { color:var(--gold); font-size:0.8rem; flex-shrink:0; }
+.faq-body { padding:0 24px 20px; color:var(--text-muted); font-size:0.9rem; line-height:1.8; background:var(--dark-2); }
+</style>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">LUXE<span>.</span></div>
+        <p class="footer-about">A premium fashion destination for those who seek quality, elegance, and style.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Shop</p>
+        <ul class="footer-links">
+          <li><a href="products.html">New Arrivals</a></li>
+          <li><a href="products.html">Women's</a></li>
+          <li><a href="products.html">Men's</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Company</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <p class="footer-heading">Contact</p>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.9;">
+          <i class="fas fa-envelope text-gold me-2"></i>hello@luxestore.com<br>
+          <i class="fas fa-phone text-gold me-2"></i>+1 (555) 234-5678
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Store. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+  $('#submitBtn').on('click', function() {
+    var name = $('#firstName').val().trim();
+    var email = $('#email').val().trim();
+    var msg = $('#message').val().trim();
+    if (!name || !email || !msg) {
+      showToast('fas fa-exclamation-circle', 'Please fill in all required fields.');
+      return;
+    }
+    if (!email.includes('@')) {
+      showToast('fas fa-exclamation-circle', 'Please enter a valid email.');
+      return;
+    }
+    $(this).text('Sending...').prop('disabled', true);
+    setTimeout(function() {
+      $('#contactForm').fadeOut(400, function() {
+        $('#successMsg').fadeIn(400);
+      });
+    }, 1500);
+  });
+
+  $('#resetForm').on('click', function() {
+    $('#successMsg').fadeOut(400, function() {
+      $('#contactForm')[0].reset();
+      $('#contactForm').fadeIn(400);
+      $('#submitBtn').html('<i class="fas fa-paper-plane me-2"></i>Send Message').prop('disabled', false);
+    });
+  });
+
+  // FAQ icon toggle
+  $('#faqAccordion').on('show.bs.collapse', function(e) {
+    $(e.target).prev().find('.faq-icon').removeClass('fa-plus').addClass('fa-minus');
+    $(e.target).prev().css('color','var(--gold)');
+  });
+  $('#faqAccordion').on('hide.bs.collapse', function(e) {
+    $(e.target).prev().find('.faq-icon').removeClass('fa-minus').addClass('fa-plus');
+    $(e.target).prev().css('color','var(--text)');
+  });
+</script>
+</body>
+</html>

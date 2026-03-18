@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE — Premium Fashion Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="page-loader"><div class="loader-logo">LUXE</div></div>
+
+<!-- Toast Container -->
+<div class="toast-container"></div>
+
+<!-- Back To Top -->
+<button id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LUXE<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="fas fa-bars text-gold"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons d-flex align-items-center">
+        <a href="#" id="searchToggle"><i class="fas fa-search"></i></a>
+        <a href="cart.html">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="login.html"><i class="far fa-user"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Search Box -->
+<div id="searchBox" style="display:none; background:var(--dark-2); border-bottom:1px solid var(--border); padding:18px 0;">
+  <div class="container">
+    <input type="text" id="searchInput" class="newsletter-input" placeholder="Search for products..." style="max-width:600px;"/>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 hero-content">
+        <p class="hero-eyebrow">New Collection — 2025</p>
+        <h1>Dress With <em>Purpose</em> & Grace</h1>
+        <p class="hero-sub">Curated luxury fashion for those who believe style is a form of self-expression. Every piece tells a story.</p>
+        <div class="hero-btns">
+          <a href="products.html" class="btn-gold">Explore Collection</a>
+          <a href="about.html" class="btn-outline-gold">Our Story</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="hero-image-wrap d-inline-block">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=520&q=80" alt="Hero Fashion"/>
+          <div class="hero-stat-box">
+            <div class="num">2.4K+</div>
+            <div class="label">Happy Clients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>Free Shipping Over $99</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Premium Quality Guaranteed</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Easy Returns Within 30 Days</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>New Arrivals Every Week</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Exclusive Member Discounts</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Free Shipping Over $99</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Premium Quality Guaranteed</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Easy Returns Within 30 Days</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>New Arrivals Every Week</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Exclusive Member Discounts</span><span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ── CATEGORIES ── -->
+<section>
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag">Browse by Category</span>
+      <h2 class="section-title">Shop The <em>Collection</em></h2>
+      <div class="gold-line center"></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-4 col-md-6 reveal">
+        <a href="products.html" class="cat-card d-block">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80" alt="Women"/>
+          <div class="cat-card-body">
+            <h4>Women's</h4>
+            <span>124 Products →</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6 reveal">
+        <a href="products.html" class="cat-card d-block">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=500&q=80" alt="Men"/>
+          <div class="cat-card-body">
+            <h4>Men's</h4>
+            <span>98 Products →</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-12 reveal">
+        <div class="row g-3 h-100">
+          <div class="col-12">
+            <a href="products.html" class="cat-card d-block">
+              <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80" alt="Accessories" style="aspect-ratio:2/1 !important"/>
+              <div class="cat-card-body">
+                <h4>Accessories</h4>
+                <span>67 Products →</span>
+              </div>
+            </a>
+          </div>
+          <div class="col-12">
+            <a href="products.html" class="cat-card d-block">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Footwear" style="aspect-ratio:2/1 !important"/>
+              <div class="cat-card-body">
+                <h4>Footwear</h4>
+                <span>53 Products →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURED PRODUCTS ── -->
+<section style="background:var(--dark-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5">
+      <div class="reveal">
+        <span class="section-tag">Hand-picked</span>
+        <h2 class="section-title">Featured <em>Pieces</em></h2>
+        <div class="gold-line"></div>
+      </div>
+      <a href="products.html" class="btn-outline-gold d-none d-md-inline-block reveal">View All Products</a>
+    </div>
+    <div class="row g-4" id="featuredProducts">
+
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&q=80" alt="Dress"/>
+            <span class="product-badge">New</span>
+            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+            <div class="product-overlay">
+              <button class="btn-gold btn-add-cart">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-category">Women's</p>
+            <h5 class="product-name">Silk Evening Gown</h5>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="product-price">$289<del>$359</del></span>
+            </div>
+            <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span style="color:var(--text-muted);font-size:0.78rem">(42)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80" alt="Jacket"/>
+            <span class="product-badge" style="background:var(--dark-3);color:var(--gold);border:1px solid var(--border);">Sale</span>
+            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+            <div class="product-overlay">
+              <button class="btn-gold btn-add-cart">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-category">Men's</p>
+            <h5 class="product-name">Leather Biker Jacket</h5>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="product-price">$420<del>$580</del></span>
+            </div>
+            <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span style="color:var(--text-muted);font-size:0.78rem">(88)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="Bag"/>
+            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+            <div class="product-overlay">
+              <button class="btn-gold btn-add-cart">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-category">Accessories</p>
+            <h5 class="product-name">Quilted Shoulder Bag</h5>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="product-price">$175</span>
+            </div>
+            <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> <span style="color:var(--text-muted);font-size:0.78rem">(31)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Sneakers"/>
+            <span class="product-badge">New</span>
+            <div class="product-wishlist"><i class="far fa-heart"></i></div>
+            <div class="product-overlay">
+              <button class="btn-gold btn-add-cart">Add to Cart</button>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-category">Footwear</p>
+            <h5 class="product-name">Premium Sneakers</h5>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="product-price">$195<del>$240</del></span>
+            </div>
+            <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span style="color:var(--text-muted);font-size:0.78rem">(57)</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-4 d-md-none reveal">
+      <a href="products.html" class="btn-outline-gold">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── BANNER CTA ── -->
+<section style="background: radial-gradient(ellipse at center, rgba(201,168,76,0.12) 0%, transparent 70%); padding:100px 0;">
+  <div class="container text-center reveal">
+    <span class="section-tag">Limited Time</span>
+    <h2 class="section-title" style="font-size:3.5rem;">Up to <em>40% Off</em></h2>
+    <p style="color:var(--text-muted); max-width:500px; margin:20px auto 40px; font-size:1rem; line-height:1.8;">
+      New season sale is here. Explore hundreds of premium pieces at exclusive prices. Offer ends soon.
+    </p>
+    <a href="products.html" class="btn-gold">Shop the Sale</a>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section style="background:var(--dark-2); border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag">What They Say</span>
+      <h2 class="section-title">Client <em>Reviews</em></h2>
+      <div class="gold-line center"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 reveal">
+        <div class="testimonial-card">
+          <div class="product-stars mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testimonial-text">"The quality is beyond what I expected. I've been a loyal customer for 3 years now and every single piece has been exceptional. Luxe has completely transformed my wardrobe."</p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="testimonial-avatar" alt=""/>
+            <div>
+              <div class="testimonial-name">Sarah Mitchell</div>
+              <div class="testimonial-role">Fashion Blogger</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal">
+        <div class="testimonial-card">
+          <div class="product-stars mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testimonial-text">"Absolutely love the collection. Fast shipping, beautiful packaging, and the clothes fit perfectly. The leather jacket I bought is my prized possession. Highly recommend!"</p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="testimonial-avatar" alt=""/>
+            <div>
+              <div class="testimonial-name">James Thornton</div>
+              <div class="testimonial-role">Architect</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal">
+        <div class="testimonial-card">
+          <div class="product-stars mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <p class="testimonial-text">"Shopping here feels like a luxury experience from start to finish. The website is beautiful, checkout is seamless, and every item I've ordered has arrived flawlessly packaged."</p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="testimonial-avatar" alt=""/>
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-role">Interior Designer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<div class="newsletter-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-5 reveal">
+        <span class="section-tag">Newsletter</span>
+        <h2 class="section-title" style="font-size:2.2rem;">Stay <em>Updated</em></h2>
+        <p style="color:var(--text-muted); margin-top:12px; line-height:1.8; font-size:0.92rem;">Subscribe to get early access to new arrivals, exclusive offers, and style inspiration.</p>
+      </div>
+      <div class="col-lg-7 reveal">
+        <div class="d-flex gap-0" id="newsletterForm">
+          <input type="email" class="newsletter-input" placeholder="Enter your email address" id="emailInput" style="flex:1;"/>
+          <button class="btn-gold" id="subscribeBtn" style="white-space:nowrap;">Subscribe</button>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:12px;">No spam, unsubscribe anytime. We respect your privacy.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">LUXE<span>.</span></div>
+        <p class="footer-about">A premium fashion destination for those who seek quality, elegance, and style. Curating the world's finest pieces since 2012.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Shop</p>
+        <ul class="footer-links">
+          <li><a href="products.html">New Arrivals</a></li>
+          <li><a href="products.html">Women's</a></li>
+          <li><a href="products.html">Men's</a></li>
+          <li><a href="products.html">Accessories</a></li>
+          <li><a href="products.html">Sale</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Help</p>
+        <ul class="footer-links">
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <p class="footer-heading">Store Info</p>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.9;">
+          <i class="fas fa-map-marker-alt text-gold me-2"></i>123 Fashion Avenue, New York, NY 10001<br>
+          <i class="fas fa-phone text-gold me-2"></i>+1 (555) 234-5678<br>
+          <i class="fas fa-envelope text-gold me-2"></i>hello@luxestore.com
+        </p>
+        <p style="color:var(--text-muted);font-size:0.82rem;margin-top:14px;">Mon – Sat: 9:00am – 8:00pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Store. All rights reserved.</p>
+      <p>Made with <i class="fas fa-heart text-gold mx-1"></i> for fashion lovers</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+  $('#subscribeBtn').on('click', function () {
+    var email = $('#emailInput').val().trim();
+    if (email && email.includes('@')) {
+      showToast('fas fa-check-circle', 'Subscribed successfully!');
+      $('#emailInput').val('');
+    } else {
+      showToast('fas fa-exclamation-circle', 'Please enter a valid email.');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — LUXE Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="page-loader"><div class="loader-logo">LUXE</div></div>
+<div class="toast-container"></div>
+<button id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LUXE<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="fas fa-bars text-gold"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons d-flex align-items-center">
+        <a href="#" id="searchToggle"><i class="fas fa-search"></i></a>
+        <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="cart-badge">0</span></a>
+        <a href="login.html"><i class="far fa-user"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner text-center">
+  <div class="container">
+    <span class="section-tag">Who We Are</span>
+    <h1>Our <em>Story</em></h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">About</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- OUR STORY -->
+<section>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80" alt="About LUXE"/>
+          <div class="about-img-badge">
+            <div class="yr">13</div>
+            <div class="yrtext">Years of<br>Excellence</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal" style="padding-left:2rem;">
+        <span class="section-tag">Our Story</span>
+        <h2 class="section-title">Born from a Passion<br>for <em>True Elegance</em></h2>
+        <div class="gold-line"></div>
+        <p style="color:var(--text-muted); line-height:1.9; margin-bottom:20px;">
+          LUXE was founded in 2012 in New York City by two fashion designers who believed that luxury clothing should be accessible to those who truly appreciate craftsmanship and quality. What began as a small boutique on Fifth Avenue has grown into a globally recognised brand.
+        </p>
+        <p style="color:var(--text-muted); line-height:1.9; margin-bottom:32px;">
+          Every piece in our collection is hand-selected by our team of expert stylists, ensuring that you receive only the finest materials, the most refined cuts, and the most enduring designs. We work with artisan manufacturers across Italy, France, and Japan to bring you garments that stand the test of time.
+        </p>
+        <div class="row g-3">
+          <div class="col-6">
+            <div style="display:flex; align-items:flex-start; gap:14px;">
+              <i class="fas fa-gem text-gold" style="font-size:1.2rem;margin-top:3px;"></i>
+              <div>
+                <p style="color:var(--white);font-weight:600;margin-bottom:4px;">Premium Quality</p>
+                <p style="color:var(--text-muted);font-size:0.85rem;line-height:1.6;">Only the finest materials sourced from around the world.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="display:flex; align-items:flex-start; gap:14px;">
+              <i class="fas fa-leaf text-gold" style="font-size:1.2rem;margin-top:3px;"></i>
+              <div>
+                <p style="color:var(--white);font-weight:600;margin-bottom:4px;">Sustainable</p>
+                <p style="color:var(--text-muted);font-size:0.85rem;line-height:1.6;">Eco-conscious practices at every stage of production.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="display:flex; align-items:flex-start; gap:14px;">
+              <i class="fas fa-hands text-gold" style="font-size:1.2rem;margin-top:3px;"></i>
+              <div>
+                <p style="color:var(--white);font-weight:600;margin-bottom:4px;">Handcrafted</p>
+                <p style="color:var(--text-muted);font-size:0.85rem;line-height:1.6;">Skilled artisans with decades of experience.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="display:flex; align-items:flex-start; gap:14px;">
+              <i class="fas fa-globe text-gold" style="font-size:1.2rem;margin-top:3px;"></i>
+              <div>
+                <p style="color:var(--white);font-weight:600;margin-bottom:4px;">Global Reach</p>
+                <p style="color:var(--text-muted);font-size:0.85rem;line-height:1.6;">Delivering to over 80 countries worldwide.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="background:var(--dark-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:60px 0;">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-lg-3 reveal">
+        <div class="stat-item">
+          <div class="stat-num" id="stat1">0</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3 reveal">
+        <div class="stat-item">
+          <div class="stat-num" id="stat2">0</div>
+          <div class="stat-label">Products Available</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3 reveal">
+        <div class="stat-item">
+          <div class="stat-num" id="stat3">0</div>
+          <div class="stat-label">Countries Served</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3 reveal">
+        <div class="stat-item">
+          <div class="stat-num" id="stat4">0</div>
+          <div class="stat-label">Expert Designers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section>
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag">What We Stand For</span>
+      <h2 class="section-title">Our Core <em>Values</em></h2>
+      <div class="gold-line center"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 reveal">
+        <div style="padding:36px 30px; border:1px solid var(--border); background:var(--dark-2); text-align:center; transition:all 0.3s;" class="value-card">
+          <div style="width:70px;height:70px;background:rgba(201,168,76,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:1.6rem;color:var(--gold);">
+            <i class="fas fa-award"></i>
+          </div>
+          <h4 style="color:var(--white);font-size:1.2rem;margin-bottom:12px;">Uncompromising Quality</h4>
+          <p style="color:var(--text-muted);line-height:1.8;font-size:0.9rem;">We never cut corners. Every thread, button, and stitch is examined to ensure perfection before it reaches your wardrobe.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal">
+        <div style="padding:36px 30px; border:1px solid var(--border); background:var(--dark-2); text-align:center; transition:all 0.3s;" class="value-card">
+          <div style="width:70px;height:70px;background:rgba(201,168,76,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:1.6rem;color:var(--gold);">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h4 style="color:var(--white);font-size:1.2rem;margin-bottom:12px;">Customer First</h4>
+          <p style="color:var(--text-muted);line-height:1.8;font-size:0.9rem;">Your satisfaction is our greatest reward. We offer seamless shopping, easy returns, and 24/7 support because you deserve the best experience.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal">
+        <div style="padding:36px 30px; border:1px solid var(--border); background:var(--dark-2); text-align:center; transition:all 0.3s;" class="value-card">
+          <div style="width:70px;height:70px;background:rgba(201,168,76,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:1.6rem;color:var(--gold);">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h4 style="color:var(--white);font-size:1.2rem;margin-bottom:12px;">Sustainability</h4>
+          <p style="color:var(--text-muted);line-height:1.8;font-size:0.9rem;">Fashion should not cost the planet. We're committed to ethical sourcing, carbon-neutral shipping, and sustainable packaging.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section style="background:var(--dark-2);border-top:1px solid var(--border);padding:90px 0;">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-tag">The People Behind LUXE</span>
+      <h2 class="section-title">Meet Our <em>Team</em></h2>
+      <div class="gold-line center"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="team-card">
+          <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="CEO"/>
+          <div class="team-card-body">
+            <p class="team-name">Alexandra Moore</p>
+            <p class="team-role">Founder & CEO</p>
+            <div class="social-icons mt-3" style="gap:8px;">
+              <a href="#" class="social-icon" style="width:30px;height:30px;font-size:0.75rem;"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-icon" style="width:30px;height:30px;font-size:0.75rem;"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="team-card">
+          <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Director"/>
+          <div class="team-card-body">
+            <p class="team-name">Daniel Hayes</p>
+            <p class="team-role">Creative Director</p>
+            <div class="social-icons mt-3" style="gap:8px;">
+              <a href="#" class="social-icon" style="width:30px;height:30px;font-size:0.75rem;"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-icon" style="width:30px;height:30px;font-size:0.75rem;"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="team-card">
+          <img src="https://randomuser.me/api/portraits/women/23.jpg" alt="Designer"/>
+          <div class="team-card-body">
+            <p class="team-name">Sophie Laurent</p>
+            <p class="team-role">Head of Design</p>
+            <div class="social-icons mt-3" style="gap:8px;">
+              <a href="#" class="social-icon" style="width:30px;height:30px;font-size:0.75rem;"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-icon" style="width:30px;height:30px;font-size:0.75rem;"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal">
+        <div class="team-card">
+          <img src="https://randomuser.me/api/portraits/men/77.jpg" alt="Operations"/>
+          <div class="team-card-body">
+            <p class="team-name">Marcus Chen</p>
+            <p class="team-role">Head of Operations</p>
+            <div class="social-icons mt-3" style="gap:8px;">
+              <a href="#" class="social-icon" style="width:30px;height:30px;font-size:0.75rem;"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-icon" style="width:30px;height:30px;font-size:0.75rem;"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS / PARTNERS -->
+<section style="padding:60px 0; border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <span class="section-tag">As Featured In</span>
+    </div>
+    <div class="row g-4 align-items-center justify-content-center reveal">
+      <div class="col-6 col-md-2 text-center" style="opacity:0.35;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--text);letter-spacing:2px;">VOGUE</div>
+      <div class="col-6 col-md-2 text-center" style="opacity:0.35;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);letter-spacing:2px;">ELLE</div>
+      <div class="col-6 col-md-2 text-center" style="opacity:0.35;font-family:'Jost',sans-serif;font-size:1.2rem;font-weight:600;color:var(--text);letter-spacing:3px;">FORBES</div>
+      <div class="col-6 col-md-2 text-center" style="opacity:0.35;font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:600;color:var(--text);letter-spacing:3px;">HARPERS BAZAAR</div>
+      <div class="col-6 col-md-2 text-center" style="opacity:0.35;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--text);letter-spacing:2px;">GQ</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--dark-2);border-top:1px solid var(--border);padding:80px 0;">
+  <div class="container text-center reveal">
+    <span class="section-tag">Ready to Start?</span>
+    <h2 class="section-title" style="font-size:2.6rem;">Explore Our <em>Collection</em></h2>
+    <p style="color:var(--text-muted);max-width:450px;margin:16px auto 36px;line-height:1.8;">Discover timeless pieces curated with passion and crafted for the modern individual.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="products.html" class="btn-gold">Shop Now</a>
+      <a href="contact.html" class="btn-outline-gold">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">LUXE<span>.</span></div>
+        <p class="footer-about">A premium fashion destination for those who seek quality, elegance, and style.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Shop</p>
+        <ul class="footer-links">
+          <li><a href="products.html">New Arrivals</a></li>
+          <li><a href="products.html">Women's</a></li>
+          <li><a href="products.html">Men's</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Company</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <p class="footer-heading">Contact</p>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.9;">
+          <i class="fas fa-envelope text-gold me-2"></i>hello@luxestore.com<br>
+          <i class="fas fa-phone text-gold me-2"></i>+1 (555) 234-5678
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Store. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+// Animated counters
+function animateCounter(id, target, suffix) {
+  var el = document.getElementById(id);
+  var start = 0;
+  var duration = 2000;
+  var step = target / (duration / 16);
+  var timer = setInterval(function() {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = Math.floor(start).toLocaleString() + (suffix || '');
+  }, 16);
+}
+
+// Trigger counters when stats section visible
+var statsTriggered = false;
+$(window).on('scroll', function() {
+  if (!statsTriggered) {
+    var statsTop = $('#stat1').offset().top;
+    if ($(window).scrollTop() + $(window).height() > statsTop) {
+      statsTriggered = true;
+      animateCounter('stat1', 2400, '+');
+      animateCounter('stat2', 342, '+');
+      animateCounter('stat3', 80, '+');
+      animateCounter('stat4', 48, '+');
+    }
+  }
+});
+
+// Value card hover
+$('.value-card').on('mouseenter', function() {
+  $(this).css('border-color','var(--gold)');
+}).on('mouseleave', function() {
+  $(this).css('border-color','var(--border)');
+});
+</script>
+</body>
+</html>

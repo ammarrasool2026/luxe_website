@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shopping Cart — LUXE Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="page-loader"><div class="loader-logo">LUXE</div></div>
+<div class="toast-container"></div>
+<button id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LUXE<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="fas fa-bars text-gold"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons d-flex align-items-center">
+        <a href="#" id="searchToggle"><i class="fas fa-search"></i></a>
+        <a href="cart.html"><i class="fas fa-shopping-bag text-gold"></i><span class="cart-badge">3</span></a>
+        <a href="login.html"><i class="far fa-user"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner text-center">
+  <div class="container">
+    <span class="section-tag">Your Selection</span>
+    <h1>Shopping <em>Cart</em></h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Cart</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- PROGRESS STEPS -->
+<div style="background:var(--dark-2);border-bottom:1px solid var(--border);padding:20px 0;">
+  <div class="container">
+    <div class="d-flex justify-content-center align-items-center gap-0">
+      <div class="step active-step">
+        <div class="step-circle">1</div>
+        <span class="step-label">Cart</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <span class="step-label">Shipping</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <span class="step-label">Payment</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <span class="step-label">Confirm</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.step { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.step-circle { width:36px;height:36px;border-radius:50%;background:var(--dark-3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--text-muted);font-weight:600;transition:all 0.3s; }
+.active-step .step-circle { background:var(--gold);color:var(--dark);border-color:var(--gold); }
+.step-label { font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted); }
+.active-step .step-label { color:var(--gold); }
+.step-line { width:80px;height:1px;background:var(--border);margin-bottom:20px; }
+@media(max-width:576px){ .step-line{width:30px;} .step-label{display:none;} }
+</style>
+
+<section style="padding:60px 0;">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- CART ITEMS -->
+      <div class="col-lg-8 reveal">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 style="color:var(--white);font-family:'Playfair Display',serif;">Your Items <span style="color:var(--text-muted);font-size:0.85rem;font-family:'Jost',sans-serif;">(3)</span></h5>
+          <button id="clearCart" style="background:none;border:none;color:var(--text-muted);font-size:0.82rem;cursor:pointer;letter-spacing:1px;font-family:'Jost',sans-serif;transition:color 0.2s;" onmouseover="this.style.color='#e74c3c'" onmouseout="this.style.color='var(--text-muted)'">
+            <i class="fas fa-trash-alt me-1"></i>Clear Cart
+          </button>
+        </div>
+
+        <div id="cartItems">
+
+          <!-- Item 1 -->
+          <div class="cart-item-row" data-id="1" data-price="289">
+            <div style="background:var(--dark-3);border:1px solid var(--border);padding:20px;margin-bottom:12px;">
+              <div class="row align-items-center g-3">
+                <div class="col-auto">
+                  <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=150&q=80" class="cart-product-img" alt="Dress"/>
+                </div>
+                <div class="col">
+                  <p class="product-category" style="margin-bottom:4px;">Women's</p>
+                  <p class="cart-product-name">Silk Evening Gown</p>
+                  <p class="cart-product-variant">Size: M &nbsp;|&nbsp; Color: Black</p>
+                </div>
+                <div class="col-auto">
+                  <div class="qty-control">
+                    <button class="qty-btn qty-minus"><i class="fas fa-minus" style="font-size:0.6rem;"></i></button>
+                    <input type="text" class="qty-input item-qty" value="1" readonly/>
+                    <button class="qty-btn qty-plus"><i class="fas fa-plus" style="font-size:0.6rem;"></i></button>
+                  </div>
+                </div>
+                <div class="col-auto text-end" style="min-width:90px;">
+                  <p class="item-total" style="color:var(--gold);font-weight:600;font-size:1.05rem;">$289.00</p>
+                  <button class="remove-btn mt-1"><i class="fas fa-times"></i> Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="cart-item-row" data-id="2" data-price="420">
+            <div style="background:var(--dark-3);border:1px solid var(--border);padding:20px;margin-bottom:12px;">
+              <div class="row align-items-center g-3">
+                <div class="col-auto">
+                  <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=150&q=80" class="cart-product-img" alt="Jacket"/>
+                </div>
+                <div class="col">
+                  <p class="product-category" style="margin-bottom:4px;">Men's</p>
+                  <p class="cart-product-name">Leather Biker Jacket</p>
+                  <p class="cart-product-variant">Size: L &nbsp;|&nbsp; Color: Black</p>
+                </div>
+                <div class="col-auto">
+                  <div class="qty-control">
+                    <button class="qty-btn qty-minus"><i class="fas fa-minus" style="font-size:0.6rem;"></i></button>
+                    <input type="text" class="qty-input item-qty" value="1" readonly/>
+                    <button class="qty-btn qty-plus"><i class="fas fa-plus" style="font-size:0.6rem;"></i></button>
+                  </div>
+                </div>
+                <div class="col-auto text-end" style="min-width:90px;">
+                  <p class="item-total" style="color:var(--gold);font-weight:600;font-size:1.05rem;">$420.00</p>
+                  <button class="remove-btn mt-1"><i class="fas fa-times"></i> Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="cart-item-row" data-id="3" data-price="175">
+            <div style="background:var(--dark-3);border:1px solid var(--border);padding:20px;margin-bottom:12px;">
+              <div class="row align-items-center g-3">
+                <div class="col-auto">
+                  <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=150&q=80" class="cart-product-img" alt="Bag"/>
+                </div>
+                <div class="col">
+                  <p class="product-category" style="margin-bottom:4px;">Accessories</p>
+                  <p class="cart-product-name">Quilted Shoulder Bag</p>
+                  <p class="cart-product-variant">Color: Cream</p>
+                </div>
+                <div class="col-auto">
+                  <div class="qty-control">
+                    <button class="qty-btn qty-minus"><i class="fas fa-minus" style="font-size:0.6rem;"></i></button>
+                    <input type="text" class="qty-input item-qty" value="1" readonly/>
+                    <button class="qty-btn qty-plus"><i class="fas fa-plus" style="font-size:0.6rem;"></i></button>
+                  </div>
+                </div>
+                <div class="col-auto text-end" style="min-width:90px;">
+                  <p class="item-total" style="color:var(--gold);font-weight:600;font-size:1.05rem;">$175.00</p>
+                  <button class="remove-btn mt-1"><i class="fas fa-times"></i> Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Empty Cart State -->
+        <div id="emptyCart" style="display:none; text-align:center; padding:70px 20px; border:1px solid var(--border); background:var(--dark-2);">
+          <i class="fas fa-shopping-bag" style="font-size:3rem; color:var(--text-muted); margin-bottom:20px;"></i>
+          <h4 style="color:var(--white); margin-bottom:10px;">Your cart is empty</h4>
+          <p style="color:var(--text-muted); margin-bottom:28px;">Looks like you haven't added anything yet.</p>
+          <a href="products.html" class="btn-gold">Start Shopping</a>
+        </div>
+
+        <!-- Coupon -->
+        <div style="background:var(--dark-2);border:1px solid var(--border);padding:22px;margin-top:16px;" class="reveal">
+          <p style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px;">Coupon Code</p>
+          <div class="d-flex gap-0">
+            <input type="text" class="newsletter-input" placeholder="Enter coupon code" id="couponInput" style="flex:1;"/>
+            <button class="btn-outline-gold" id="applyCoupon" style="padding:13px 24px;white-space:nowrap;">Apply</button>
+          </div>
+          <div id="couponMsg" style="display:none;margin-top:10px;font-size:0.82rem;color:var(--gold);"><i class="fas fa-check-circle me-1"></i>Coupon applied! 10% discount.</div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          <a href="products.html" style="color:var(--text-muted);font-size:0.85rem;letter-spacing:1px;transition:color 0.2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-muted)'">
+            <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+          </a>
+          <button class="btn-outline-gold" id="updateCart" style="padding:10px 24px;font-size:0.75rem;">Update Cart</button>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="col-lg-4 reveal">
+        <div class="order-summary">
+          <p style="font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:20px;">Order Summary</p>
+
+          <div class="summary-row">
+            <span>Subtotal <span id="itemCount">(3 items)</span></span>
+            <span id="subtotalDisplay">$884.00</span>
+          </div>
+          <div class="summary-row" id="discountRow" style="display:none;">
+            <span>Discount (10%)</span>
+            <span id="discountDisplay" style="color:var(--gold);">-$88.40</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span style="color:var(--gold);">Free</span>
+          </div>
+          <div class="summary-row">
+            <span>Estimated Tax</span>
+            <span id="taxDisplay">$88.40</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="totalDisplay">$972.40</span>
+          </div>
+
+          <button class="btn-gold w-100 mt-4" style="padding:16px;" id="checkoutBtn">
+            <i class="fas fa-lock me-2"></i>Proceed to Checkout
+          </button>
+
+          <div class="text-center mt-3">
+            <p style="font-size:0.75rem;color:var(--text-muted);"><i class="fas fa-shield-alt text-gold me-1"></i>Secure SSL Encrypted Payment</p>
+          </div>
+
+          <div style="border-top:1px solid var(--border);margin-top:20px;padding-top:20px;">
+            <p style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">We Accept</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <div style="background:var(--dark-3);border:1px solid var(--border);padding:6px 10px;font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;">VISA</div>
+              <div style="background:var(--dark-3);border:1px solid var(--border);padding:6px 10px;font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;">MASTERCARD</div>
+              <div style="background:var(--dark-3);border:1px solid var(--border);padding:6px 10px;font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;">AMEX</div>
+              <div style="background:var(--dark-3);border:1px solid var(--border);padding:6px 10px;font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;">PAYPAL</div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border);margin-top:20px;padding-top:20px;">
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+              <i class="fas fa-truck text-gold"></i>
+              <span style="font-size:0.82rem;color:var(--text-muted);">Free shipping on orders over $99</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+              <i class="fas fa-undo text-gold"></i>
+              <span style="font-size:0.82rem;color:var(--text-muted);">Free returns within 30 days</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <i class="fas fa-headset text-gold"></i>
+              <span style="font-size:0.82rem;color:var(--text-muted);">24/7 customer support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RECOMMENDED -->
+    <div class="mt-5 reveal">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="section-tag">You May Also Like</span>
+          <h3 style="color:var(--white);font-family:'Playfair Display',serif;font-size:1.8rem;">Recommended for <em>You</em></h3>
+        </div>
+        <a href="products.html" class="btn-outline-gold d-none d-md-inline-block" style="padding:10px 24px;font-size:0.72rem;">View All</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=400&q=80" alt="Blouse"/>
+              <div class="product-wishlist"><i class="far fa-heart"></i></div>
+              <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+            </div>
+            <div class="product-body">
+              <p class="product-category">Women's</p>
+              <h5 class="product-name">Satin Wrap Blouse</h5>
+              <span class="product-price">$135</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Sneakers"/>
+              <div class="product-wishlist"><i class="far fa-heart"></i></div>
+              <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+            </div>
+            <div class="product-body">
+              <p class="product-category">Footwear</p>
+              <h5 class="product-name">Premium Sneakers</h5>
+              <span class="product-price">$195<del>$240</del></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&q=80" alt="Watch"/>
+              <div class="product-wishlist"><i class="far fa-heart"></i></div>
+              <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+            </div>
+            <div class="product-body">
+              <p class="product-category">Accessories</p>
+              <h5 class="product-name">Minimalist Watch</h5>
+              <span class="product-price">$95</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" alt="Blazer"/>
+              <div class="product-wishlist"><i class="far fa-heart"></i></div>
+              <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+            </div>
+            <div class="product-body">
+              <p class="product-category">Men's</p>
+              <h5 class="product-name">Slim Fit Blazer</h5>
+              <span class="product-price">$225<del>$310</del></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">LUXE<span>.</span></div>
+        <p class="footer-about">A premium fashion destination for those who seek quality, elegance, and style.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Shop</p>
+        <ul class="footer-links">
+          <li><a href="products.html">New Arrivals</a></li>
+          <li><a href="products.html">Women's</a></li>
+          <li><a href="products.html">Men's</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Help</p>
+        <ul class="footer-links">
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <p class="footer-heading">Contact</p>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.9;">
+          <i class="fas fa-envelope text-gold me-2"></i>hello@luxestore.com<br>
+          <i class="fas fa-phone text-gold me-2"></i>+1 (555) 234-5678
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Store. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+
+var couponApplied = false;
+
+function calcTotals() {
+  var subtotal = 0;
+  var count = 0;
+  $('.cart-item-row').each(function() {
+    var price = parseFloat($(this).data('price'));
+    var qty = parseInt($(this).find('.item-qty').val());
+    subtotal += price * qty;
+    count += qty;
+    $(this).find('.item-total').text('$' + (price * qty).toFixed(2));
+  });
+
+  $('#itemCount').text('(' + count + ' item' + (count !== 1 ? 's' : '') + ')');
+  $('#subtotalDisplay').text('$' + subtotal.toFixed(2));
+
+  var discount = couponApplied ? subtotal * 0.1 : 0;
+  if (couponApplied) {
+    $('#discountRow').show();
+    $('#discountDisplay').text('-$' + discount.toFixed(2));
+  }
+
+  var tax = (subtotal - discount) * 0.1;
+  var total = subtotal - discount + tax;
+  $('#taxDisplay').text('$' + tax.toFixed(2));
+  $('#totalDisplay').text('$' + total.toFixed(2));
+
+  if (count === 0) {
+    $('#cartItems').hide();
+    $('#emptyCart').show();
+  }
+}
+
+// Qty increase
+$(document).on('click', '.qty-plus', function() {
+  var input = $(this).siblings('.item-qty');
+  var qty = parseInt(input.val()) + 1;
+  input.val(qty);
+  calcTotals();
+  showToast('fas fa-check', 'Quantity updated');
+});
+
+// Qty decrease
+$(document).on('click', '.qty-minus', function() {
+  var input = $(this).siblings('.item-qty');
+  var qty = Math.max(1, parseInt(input.val()) - 1);
+  input.val(qty);
+  calcTotals();
+});
+
+// Remove item
+$(document).on('click', '.remove-btn', function() {
+  var row = $(this).closest('.cart-item-row');
+  row.slideUp(300, function() {
+    $(this).remove();
+    calcTotals();
+    showToast('fas fa-trash-alt', 'Item removed from cart');
+    var saved = Math.max(0, parseInt($('.cart-badge').text()) - 1);
+    $('.cart-badge').text(saved);
+    localStorage.setItem('cartCount', saved);
+  });
+});
+
+// Clear cart
+$('#clearCart').on('click', function() {
+  $('.cart-item-row').slideUp(300, function() {
+    $(this).remove();
+    calcTotals();
+  });
+  $('.cart-badge').text(0);
+  localStorage.setItem('cartCount', 0);
+  showToast('fas fa-trash-alt', 'Cart cleared');
+});
+
+// Coupon
+$('#applyCoupon').on('click', function() {
+  var code = $('#couponInput').val().trim().toUpperCase();
+  if (code === 'LUXE10' || code === 'SAVE10') {
+    couponApplied = true;
+    $('#couponMsg').slideDown();
+    calcTotals();
+    showToast('fas fa-tag', 'Coupon applied! 10% off');
+  } else {
+    showToast('fas fa-times-circle', 'Invalid coupon code');
+  }
+});
+
+// Checkout
+$('#checkoutBtn').on('click', function() {
+  showToast('fas fa-check-circle', 'Proceeding to checkout...');
+  $(this).text('Processing...').prop('disabled', true);
+  setTimeout(function() {
+    $('#checkoutBtn').html('<i class="fas fa-lock me-2"></i>Proceed to Checkout').prop('disabled', false);
+    showToast('fas fa-info-circle', 'Checkout page coming soon!');
+  }, 2000);
+});
+
+// Update Cart
+$('#updateCart').on('click', function() {
+  calcTotals();
+  showToast('fas fa-sync-alt', 'Cart updated!');
+});
+
+calcTotals();
+</script>
+</body>
+</html>

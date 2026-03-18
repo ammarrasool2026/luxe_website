@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop — LUXE Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="page-loader"><div class="loader-logo">LUXE</div></div>
+<div class="toast-container"></div>
+<button id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LUXE<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="fas fa-bars text-gold"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="products.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-icons d-flex align-items-center">
+        <a href="#" id="searchToggle"><i class="fas fa-search"></i></a>
+        <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="cart-badge">0</span></a>
+        <a href="login.html"><i class="far fa-user"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner text-center">
+  <div class="container">
+    <span class="section-tag">Our Collection</span>
+    <h1>Shop <em>All</em> Products</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Shop</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- CATEGORY TABS -->
+<div style="background:var(--dark-2);border-bottom:1px solid var(--border);padding:0;">
+  <div class="container">
+    <div class="d-flex gap-0 overflow-auto" id="categoryTabs" style="scrollbar-width:none;">
+      <button class="cat-tab active" data-cat="all">All Products</button>
+      <button class="cat-tab" data-cat="women">Women's</button>
+      <button class="cat-tab" data-cat="men">Men's</button>
+      <button class="cat-tab" data-cat="accessories">Accessories</button>
+      <button class="cat-tab" data-cat="footwear">Footwear</button>
+      <button class="cat-tab" data-cat="sale">Sale</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.cat-tab { background:none; border:none; color:var(--text-muted); font-family:'Jost',sans-serif; font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; padding:18px 24px; border-bottom:2px solid transparent; transition:all 0.3s; white-space:nowrap; cursor:pointer; }
+.cat-tab:hover { color:var(--gold); }
+.cat-tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+</style>
+
+<section style="padding:60px 0;">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- SIDEBAR -->
+      <div class="col-lg-3">
+        <div class="filter-card reveal">
+          <p class="filter-title">Price Range</p>
+          <input type="range" class="price-range" id="priceRange" min="0" max="1000" value="600"/>
+          <div class="d-flex justify-content-between mt-2" style="font-size:0.82rem; color:var(--text-muted);">
+            <span>$0</span>
+            <span id="priceVal" style="color:var(--gold)">$600</span>
+            <span>$1000</span>
+          </div>
+        </div>
+
+        <div class="filter-card reveal">
+          <p class="filter-title">Category</p>
+          <div class="filter-check">
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="c1" checked/><label class="form-check-label" for="c1">All Products <span style="color:var(--text-muted);font-size:0.8rem">(342)</span></label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="c2"/><label class="form-check-label" for="c2">Women's <span style="color:var(--text-muted);font-size:0.8rem">(124)</span></label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="c3"/><label class="form-check-label" for="c3">Men's <span style="color:var(--text-muted);font-size:0.8rem">(98)</span></label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="c4"/><label class="form-check-label" for="c4">Accessories <span style="color:var(--text-muted);font-size:0.8rem">(67)</span></label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="c5"/><label class="form-check-label" for="c5">Footwear <span style="color:var(--text-muted);font-size:0.8rem">(53)</span></label></div>
+          </div>
+        </div>
+
+        <div class="filter-card reveal">
+          <p class="filter-title">Color</p>
+          <div class="d-flex flex-wrap gap-2">
+            <div class="color-swatch active" style="background:#0D0D0D; border:1px solid var(--border);" title="Black"></div>
+            <div class="color-swatch" style="background:#F5F0EB;" title="Cream"></div>
+            <div class="color-swatch" style="background:#8B6355;" title="Brown"></div>
+            <div class="color-swatch" style="background:#2C4A6E;" title="Navy"></div>
+            <div class="color-swatch" style="background:#C9A84C;" title="Gold"></div>
+            <div class="color-swatch" style="background:#7D5A8A;" title="Purple"></div>
+            <div class="color-swatch" style="background:#C1666B;" title="Red"></div>
+            <div class="color-swatch" style="background:#4A7C59;" title="Green"></div>
+          </div>
+        </div>
+
+        <div class="filter-card reveal">
+          <p class="filter-title">Size</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="size-btn active">XS</button>
+            <button class="size-btn">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+            <button class="size-btn">XXL</button>
+          </div>
+        </div>
+
+        <div class="filter-card reveal">
+          <p class="filter-title">Rating</p>
+          <div class="filter-check">
+            <div class="form-check"><input class="form-check-input" type="radio" name="rating" id="r5"/><label class="form-check-label" for="r5"><span style="color:var(--gold)">★★★★★</span> & up</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="rating" id="r4" checked/><label class="form-check-label" for="r4"><span style="color:var(--gold)">★★★★</span>☆ & up</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="rating" id="r3"/><label class="form-check-label" for="r3"><span style="color:var(--gold)">★★★</span>☆☆ & up</label></div>
+          </div>
+        </div>
+
+        <button class="btn-gold w-100 reveal">Apply Filters</button>
+      </div>
+
+      <!-- PRODUCTS GRID -->
+      <div class="col-lg-9">
+        <div class="toolbar reveal">
+          <p class="toolbar-count">Showing <span>12</span> of <span>342</span> products</p>
+          <div class="d-flex align-items-center gap-3">
+            <select class="sort-select" id="sortSelect">
+              <option>Sort: Featured</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Newest First</option>
+              <option>Best Rated</option>
+            </select>
+            <div class="d-flex gap-1">
+              <button class="qty-btn active" id="gridView" style="width:34px;height:34px;"><i class="fas fa-th"></i></button>
+              <button class="qty-btn" id="listView" style="width:34px;height:34px;"><i class="fas fa-list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" id="productsGrid">
+
+          <!-- Product 1 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="women" data-price="289">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&q=80" alt="Dress"/>
+                <span class="product-badge">New</span>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Women's</p>
+                <h5 class="product-name">Silk Evening Gown</h5>
+                <span class="product-price">$289<del>$359</del></span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="men" data-price="420">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80" alt="Jacket"/>
+                <span class="product-badge" style="background:transparent;color:var(--gold);border:1px solid var(--border);">Sale</span>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Men's</p>
+                <h5 class="product-name">Leather Biker Jacket</h5>
+                <span class="product-price">$420<del>$580</del></span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="accessories" data-price="175">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="Bag"/>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Accessories</p>
+                <h5 class="product-name">Quilted Shoulder Bag</h5>
+                <span class="product-price">$175</span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="footwear" data-price="195">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Sneakers"/>
+                <span class="product-badge">New</span>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Footwear</p>
+                <h5 class="product-name">Premium Sneakers</h5>
+                <span class="product-price">$195<del>$240</del></span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="women" data-price="135">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=400&q=80" alt="Blouse"/>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Women's</p>
+                <h5 class="product-name">Satin Wrap Blouse</h5>
+                <span class="product-price">$135</span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="men" data-price="225">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" alt="Suit"/>
+                <span class="product-badge" style="background:transparent;color:var(--gold);border:1px solid var(--border);">Sale</span>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Men's</p>
+                <h5 class="product-name">Slim Fit Blazer</h5>
+                <span class="product-price">$225<del>$310</del></span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 7 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="accessories" data-price="95">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&q=80" alt="Watch"/>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Accessories</p>
+                <h5 class="product-name">Minimalist Watch</h5>
+                <span class="product-price">$95</span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 8 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="footwear" data-price="340">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" alt="Heels"/>
+                <span class="product-badge">New</span>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Footwear</p>
+                <h5 class="product-name">Strappy Block Heels</h5>
+                <span class="product-price">$340</span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 9 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="women" data-price="189">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80" alt="Coat"/>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Women's</p>
+                <h5 class="product-name">Wool Trench Coat</h5>
+                <span class="product-price">$189<del>$260</del></span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 10 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="men" data-price="89">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80" alt="Tshirt"/>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Men's</p>
+                <h5 class="product-name">Premium Cotton Tee</h5>
+                <span class="product-price">$89</span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 11 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="accessories" data-price="145">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&q=80" alt="Scarf"/>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Accessories</p>
+                <h5 class="product-name">Cashmere Scarf</h5>
+                <span class="product-price">$145</span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 12 -->
+          <div class="col-lg-4 col-md-6 reveal product-item" data-cat="footwear" data-price="260">
+            <div class="product-card">
+              <div class="product-img-wrap">
+                <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80" alt="Boots"/>
+                <span class="product-badge" style="background:transparent;color:var(--gold);border:1px solid var(--border);">Sale</span>
+                <div class="product-wishlist"><i class="far fa-heart"></i></div>
+                <div class="product-overlay"><button class="btn-gold btn-add-cart">Add to Cart</button></div>
+              </div>
+              <div class="product-body">
+                <p class="product-category">Footwear</p>
+                <h5 class="product-name">Chelsea Leather Boots</h5>
+                <span class="product-price">$260<del>$350</del></span>
+                <div class="product-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="d-flex justify-content-center mt-5 reveal">
+          <nav>
+            <ul class="pagination gap-2" style="--bs-pagination-bg:var(--dark-2);--bs-pagination-color:var(--text-muted);--bs-pagination-border-color:var(--border);--bs-pagination-border-radius:0;--bs-pagination-hover-bg:var(--gold);--bs-pagination-hover-color:var(--dark);--bs-pagination-active-bg:var(--gold);--bs-pagination-active-color:var(--dark);--bs-pagination-active-border-color:var(--gold);">
+              <li class="page-item"><a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">4</a></li>
+              <li class="page-item"><a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.size-btn { background:var(--dark-3); border:1px solid var(--border); color:var(--text-muted); font-family:'Jost',sans-serif; font-size:0.75rem; letter-spacing:1px; padding:6px 12px; cursor:pointer; transition:all 0.2s; }
+.size-btn:hover, .size-btn.active { background:var(--gold); color:var(--dark); border-color:var(--gold); }
+</style>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">LUXE<span>.</span></div>
+        <p class="footer-about">A premium fashion destination for those who seek quality, elegance, and style.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Shop</p>
+        <ul class="footer-links">
+          <li><a href="products.html">New Arrivals</a></li>
+          <li><a href="products.html">Women's</a></li>
+          <li><a href="products.html">Men's</a></li>
+          <li><a href="products.html">Sale</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Help</p>
+        <ul class="footer-links">
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <p class="footer-heading">Contact</p>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.9;">
+          <i class="fas fa-envelope text-gold me-2"></i>hello@luxestore.com<br>
+          <i class="fas fa-phone text-gold me-2"></i>+1 (555) 234-5678
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Store. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+  // Price Range
+  $('#priceRange').on('input', function() {
+    $('#priceVal').text('$' + $(this).val());
+  });
+
+  // Category Tabs Filter
+  $('.cat-tab').on('click', function() {
+    $('.cat-tab').removeClass('active');
+    $(this).addClass('active');
+    var cat = $(this).data('cat');
+    if (cat === 'all') {
+      $('.product-item').fadeIn(400);
+    } else {
+      $('.product-item').each(function() {
+        if ($(this).data('cat') === cat) $(this).fadeIn(400);
+        else $(this).fadeOut(200);
+      });
+    }
+  });
+
+  // Size buttons
+  $(document).on('click', '.size-btn', function() {
+    $('.size-btn').removeClass('active');
+    $(this).addClass('active');
+  });
+
+  // Color swatches
+  $('.color-swatch').on('click', function() {
+    $('.color-swatch').removeClass('active');
+    $(this).addClass('active');
+  });
+
+  // Grid / List toggle
+  $('#listView').on('click', function() {
+    $(this).addClass('active'); $('#gridView').removeClass('active');
+    $('.product-item').removeClass('col-lg-4').addClass('col-lg-12');
+    $('.product-card').css('display','flex').find('.product-img-wrap').css({'width':'180px','aspect-ratio':'unset','height':'200px','flex-shrink':'0'});
+  });
+  $('#gridView').on('click', function() {
+    $(this).addClass('active'); $('#listView').removeClass('active');
+    $('.product-item').removeClass('col-lg-12').addClass('col-lg-4');
+    $('.product-card').css('display','block').find('.product-img-wrap').css({'width':'100%','aspect-ratio':'3/4','height':'','flex-shrink':''});
+  });
+</script>
+</body>
+</html>
